@@ -1,0 +1,114 @@
+
+
+
+BR1#show running-config 
+Building configuration...
+
+Current configuration : 1300 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname BR1
+!
+!
+!
+enable secret 5 <removed>
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+username admin secret 5 <removed>
+!
+!
+license udi pid CISCO2911/K9 sn FTX1524D36Y-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip ssh version 2
+no ip domain-lookup
+ip domain-name lab.local
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ description #To DS2 Gi1/0/2#
+ ip address 10.0.0.10 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ description #Branch LAN#
+ ip address 172.16.1.1 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ router-id 4.4.4.4
+ log-adjacency-changes
+ passive-interface GigabitEthernet0/1
+ network 10.0.0.8 0.0.0.3 area 0
+ network 172.16.1.0 0.0.0.255 area 0
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+ip access-list standard VTY-ADMIN
+ permit 192.168.99.0 0.0.0.255
+!
+banner motd ^CAuthorized access only^C
+!
+!
+!
+!
+line con 0
+ logging synchronous
+!
+line aux 0
+!
+line vty 0 4
+ access-class VTY-ADMIN in
+ exec-timeout 5 0
+ login local
+ transport input ssh
+!
+!
+!
+end
+
+
