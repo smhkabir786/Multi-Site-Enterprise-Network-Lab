@@ -3,6 +3,7 @@
 A two-site enterprise network built and verified in Cisco Packet Tracer 9.0.1: a redundant HQ campus (Layer 2 and Layer 3 redundancy, routing, NAT, Layer 2 security) plus a routed branch office. I built it phase by phase, tested each phase, and then injected faults to practise troubleshooting.
 
 **Author:** Humayun Kabir, Ottawa, ON | [LinkedIn](https://linkedin.com/in/networkhk)
+
 **Certifications used:** Cisco CCNA (200-301)
 
 ## What this lab demonstrates
